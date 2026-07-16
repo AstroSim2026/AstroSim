@@ -10,16 +10,16 @@ package org.astrosim.math;
 public record Vector3(double x,
                       double y, double z) {
     /**
-     * }
+     *
      * Returns the vector sum of this vector and {@code other}. *
      *
      * @param other vector to add
      * @return new vector representing {@code this + other}
      */
     public Vector3 add(Vector3 other) {
-        return new Vector3(x + other.x(),
-                y + other.y(),
-                z + other.z());
+        return new Vector3(x() + other.x(),
+                y() + other.y(),
+                z() + other.z());
     }
 
     /**
@@ -29,9 +29,9 @@ public record Vector3(double x,
      * @return new vector representing {@code this - other}
      */
     public Vector3 subtract(Vector3 other) {
-        return new Vector3(x - other.x(),
-                y - other.y(),
-                z - other.z());
+        return new Vector3(x() - other.x(),
+                y() - other.y(),
+                z() - other.z());
     }
 
     /**
@@ -40,8 +40,37 @@ public record Vector3(double x,
      * @return {@code -this}
      */
     public Vector3 negate() {
-        return new Vector3(-x,
-                -y,
-                -z);
+        return new Vector3(-x(),
+                -y(),
+                -z());
     }
+
+    /**
+     * Returns this vector multiplied by the supplied scalar.
+     *
+     * @param scalar scalar multiplier
+     * @return scaled vector
+     */
+    public Vector3 multiply(double scalar) {
+        return new Vector3(
+                x() * scalar,
+                y() * scalar,
+                z() * scalar);
+    }
+
+    /**
+     * Returns this vector divided by the supplied scalar.
+     *
+     * Division follows normal IEEE-754 floating-point semantics.
+     *
+     * @param scalar scalar divisor
+     * @return scaled vector
+     */
+    public Vector3 divide(double scalar) {
+        return new Vector3(
+                x() / scalar,
+                y() / scalar,
+                z() / scalar);
+    }
+
 }

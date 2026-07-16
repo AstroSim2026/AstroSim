@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Vector3Test {
     @Test
@@ -51,4 +52,144 @@ class Vector3Test {
         assertEquals(new Vector3(1.0, 2.0, 3.0), original);
         assertNotSame(original, result);
     }
+
+    @Test
+    void shouldMultiplyByPositiveScalar() {
+
+        // Arrange
+        double x = 1.0;
+        double y = 2.0;
+        double z = 3.0;
+        double scalar = 2.0;
+
+        Vector3 vector = new Vector3(x, y, z);
+
+        // Act
+        Vector3 result = vector.multiply(scalar);
+
+        // Assert
+        assertEquals(x * scalar, result.x());
+        assertEquals(y * scalar, result.y());
+        assertEquals(z * scalar, result.z());
+    }
+
+    @Test
+    void shouldMultiplyByNegativeScalar() {
+
+        // Arrange
+        double x = 1.0;
+        double y = -2.0;
+        double z = 3.0;
+        double scalar = -4.0;
+
+        Vector3 vector = new Vector3(x, y, z);
+
+        // Act
+        Vector3 result = vector.multiply(scalar);
+
+        // Assert
+        assertEquals(x * scalar, result.x());
+        assertEquals(y * scalar, result.y());
+        assertEquals(z * scalar, result.z());
+    }
+
+    @Test
+    void shouldMultiplyByZero() {
+
+        // Arrange
+        double x = 1.0;
+        double y = -2.0;
+        double z = 3.0;
+        double scalar = 0.0;
+
+        Vector3 vector = new Vector3(x, y, z);
+
+        // Act
+        Vector3 result = vector.multiply(scalar);
+
+        // Assert
+        assertEquals(x * scalar, result.x());
+        assertEquals(y * scalar, result.y());
+        assertEquals(z * scalar, result.z());
+    }
+
+    @Test
+    void shouldDivideByPositiveScalar() {
+
+        // Arrange
+        double x = 4.0;
+        double y = 8.0;
+        double z = 12.0;
+        double scalar = 4.0;
+
+        Vector3 vector = new Vector3(x, y, z);
+
+        // Act
+        Vector3 result = vector.divide(scalar);
+
+        // Assert
+        assertEquals(x / scalar, result.x());
+        assertEquals(y / scalar, result.y());
+        assertEquals(z / scalar, result.z());
+    }
+
+    @Test
+    void shouldDivideByNegativeScalar() {
+
+        // Arrange
+        double x = 4.0;
+        double y = -8.0;
+        double z = 12.0;
+        double scalar = -2.0;
+
+        Vector3 vector = new Vector3(x, y, z);
+
+        // Act
+        Vector3 result = vector.divide(scalar);
+
+        // Assert
+        assertEquals(x / scalar, result.x());
+        assertEquals(y / scalar, result.y());
+        assertEquals(z / scalar, result.z());
+    }
+
+    @Test
+    void shouldDivideByOne() {
+
+        // Arrange
+        double x = 4.0;
+        double y = -8.0;
+        double z = 12.0;
+        double scalar = 1.0;
+
+        Vector3 vector = new Vector3(x, y, z);
+
+        // Act
+        Vector3 result = vector.divide(scalar);
+
+        // Assert
+        assertEquals(x, result.x());
+        assertEquals(y, result.y());
+        assertEquals(z, result.z());
+    }
+
+    @Test
+    void shouldFollowIEEE754DivisionSemantics() {
+
+        // Arrange
+        double x = 1.0;
+        double y = -1.0;
+        double z = 0.0;
+
+        Vector3 vector = new Vector3(x, y, z);
+
+        // Act
+        Vector3 result = vector.divide(0.0);
+
+        // Assert
+        assertTrue(Double.isInfinite(result.x()));
+        assertTrue(Double.isInfinite(result.y()));
+        assertTrue(Double.isNaN(result.z()));
+    }
+
 }
