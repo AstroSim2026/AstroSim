@@ -8,6 +8,35 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class Vector3Test {
     @Test
+    void shouldProvideZeroVectorConstant() {
+
+        // Assert
+        assertEquals(createVector(0.0, 0.0, 0.0), Vector3.ZERO);
+    }
+
+    @Test
+    void shouldProvideUnitXVectorConstant() {
+
+        // Assert
+        assertEquals(createVector(1.0, 0.0, 0.0), Vector3.UNIT_X);
+    }
+
+    @Test
+    void shouldProvideUnitYVectorConstant() {
+
+        // Assert
+        assertEquals(createVector(0.0, 1.0, 0.0), Vector3.UNIT_Y);
+    }
+
+    @Test
+    void shouldProvideUnitZVectorConstant() {
+
+        // Assert
+        assertEquals(createVector(0.0, 0.0, 1.0), Vector3.UNIT_Z);
+    }
+
+
+    @Test
     void shouldExposeCoordinates() {
         Vector3 vector = new Vector3(1.0, 2.0, 3.0);
         assertEquals(1.0, vector.x());

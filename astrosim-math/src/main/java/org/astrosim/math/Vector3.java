@@ -10,6 +10,30 @@ package org.astrosim.math;
 public record Vector3(double x,
                       double y, double z) {
     /**
+     * The zero vector (0, 0, 0).
+     */
+    public static final Vector3 ZERO =
+            new Vector3(0.0, 0.0, 0.0);
+
+    /**
+     * Unit vector in the positive x direction.
+     */
+    public static final Vector3 UNIT_X =
+            new Vector3(1.0, 0.0, 0.0);
+
+    /**
+     * Unit vector in the positive y direction.
+     */
+    public static final Vector3 UNIT_Y =
+            new Vector3(0.0, 1.0, 0.0);
+
+    /**
+     * Unit vector in the positive z direction.
+     */
+    public static final Vector3 UNIT_Z =
+            new Vector3(0.0, 0.0, 1.0);
+
+    /**
      *
      * Returns the vector sum of this vector and {@code other}. *
      *
