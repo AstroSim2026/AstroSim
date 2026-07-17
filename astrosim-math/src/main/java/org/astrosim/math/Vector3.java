@@ -85,4 +85,40 @@ public record Vector3(double x,
                 + y() * other.y()
                 + z() * other.z();
     }
+
+
+    /**
+     * Returns the vector cross product of this vector and the supplied vector.
+     *
+     * The cross product is defined only for three-dimensional vectors.
+     *
+     * The returned vector:
+     * <ul>
+     *   <li>is perpendicular to both input vectors,</li>
+     *   <li>follows the right-hand rule,</li>
+     *   <li>has magnitude equal to the area of the parallelogram formed by
+     *       the two vectors.</li>
+     * </ul>
+     *
+     * Typical applications include:
+     * <ul>
+     *   <li>angular momentum,</li>
+     *   <li>torque,</li>
+     *   <li>surface normals,</li>
+     *   <li>orbital plane calculations.</li>
+     * </ul>
+     *
+     * See:
+     * https://en.wikipedia.org/wiki/Cross_product
+     *
+     * @param other the other vector
+     * @return the vector cross product
+     */
+    public Vector3 cross(Vector3 other) {
+        return new Vector3(
+                y() * other.z() - z() * other.y(),
+                z() * other.x() - x() * other.z(),
+                x() * other.y() - y() * other.x());
+    }
+
 }

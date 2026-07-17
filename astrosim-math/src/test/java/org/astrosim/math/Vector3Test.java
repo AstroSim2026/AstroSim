@@ -261,6 +261,85 @@ class Vector3Test {
         assertEquals(leftRight, rightLeft);
     }
 
+    @Test
+    void shouldCalculateCrossProductOfBasisVectors() {
+
+        // Arrange
+        Vector3 xAxis = createVector(1.0, 0.0, 0.0);
+        Vector3 yAxis = createVector(0.0, 1.0, 0.0);
+
+        // Act
+        Vector3 result = xAxis.cross(yAxis);
+
+        // Assert
+        assertEquals(0.0, result.x());
+        assertEquals(0.0, result.y());
+        assertEquals(1.0, result.z());
+    }
+
+    @Test
+    void shouldBeAntiCommutative() {
+
+        // Arrange
+        Vector3 left = createVector(1.0, 2.0, 3.0);
+        Vector3 right = createVector(4.0, 5.0, 6.0);
+
+        // Act
+        Vector3 leftRight = left.cross(right);
+        Vector3 rightLeft = right.cross(left);
+
+        // Assert
+        assertEquals(-rightLeft.x(), leftRight.x());
+        assertEquals(-rightLeft.y(), leftRight.y());
+        assertEquals(-rightLeft.z(), leftRight.z());
+    }
+
+    @Test
+    void shouldReturnZeroVectorForParallelVectors() {
+
+        // Arrange
+        Vector3 vector = createVector(1.0, 2.0, 3.0);
+
+        // Act
+        Vector3 result = vector.cross(vector);
+
+        // Assert
+        assertEquals(0.0, result.x());
+        assertEquals(0.0, result.y());
+        assertEquals(0.0, result.z());
+    }
+
+    @Test
+    void shouldProduceVectorOrthogonalToOperands() {
+
+        // Arrange
+        Vector3 left = createVector(1.0, 2.0, 3.0);
+        Vector3 right = createVector(4.0, 5.0, 6.0);
+
+        // Act
+        Vector3 result = left.cross(right);
+
+        // Assert
+        assertEquals(0.0, result.dot(left));
+        assertEquals(0.0, result.dot(right));
+    }
+
+    @Test
+    void shouldCalculateCrossProduct() {
+
+        // Arrange
+        Vector3 left = createVector(1.0, 2.0, 3.0);
+        Vector3 right = createVector(4.0, 5.0, 6.0);
+
+        // Act
+        Vector3 result = left.cross(right);
+
+        // Assert
+        assertEquals(-3.0, result.x());
+        assertEquals(6.0, result.y());
+        assertEquals(-3.0, result.z());
+    }
+
 
     private Vector3 createVector(double x, double y, double z) {
         return new Vector3(x, y, z);
