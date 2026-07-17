@@ -73,4 +73,16 @@ public record Vector3(double x,
                 z() / scalar);
     }
 
+    /**
+     * Returns the dot (scalar) product of this vector and the supplied vector.
+     *
+     * @param other the other vector
+     * @return the scalar dot product
+     */
+
+    public double dot(Vector3 other) {
+        return x() * other.x()
+                + y() * other.y()
+                + z() * other.z();
+    }
 }

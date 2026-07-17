@@ -192,4 +192,77 @@ class Vector3Test {
         assertTrue(Double.isNaN(result.z()));
     }
 
+    @Test
+    void shouldCalculateDotProduct() {
+
+        // Arrange
+        double x1 = 1.0;
+        double y1 = 2.0;
+        double z1 = 3.0;
+
+        double x2 = 4.0;
+        double y2 = 5.0;
+        double z2 = 6.0;
+
+        Vector3 left = createVector(x1, y1, z1);
+        Vector3 right = createVector(x2, y2, z2);
+
+        // Act
+        double result = left.dot(right);
+
+        // Assert
+        assertEquals(
+                x1 * x2
+                        + y1 * y2
+                        + z1 * z2,
+                result);
+    }
+
+    @Test
+    void shouldReturnZeroForOrthogonalVectors() {
+
+        // Arrange
+        Vector3 xAxis = createVector(1.0, 0.0, 0.0);
+        Vector3 yAxis = createVector(0.0, 1.0, 0.0);
+
+        // Act
+        double result = xAxis.dot(yAxis);
+
+        // Assert
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void shouldReturnZeroWhenOneVectorIsZero() {
+
+        // Arrange
+        Vector3 vector = createVector(3.0, -2.0, 7.0);
+        Vector3 zero = createVector(0.0, 0.0, 0.0);
+
+        // Act
+        double result = vector.dot(zero);
+
+        // Assert
+        assertEquals(0.0, result);
+    }
+
+    @Test
+    void shouldBeCommutative() {
+
+        // Arrange
+        Vector3 left = createVector(1.0, 2.0, 3.0);
+        Vector3 right = createVector(4.0, 5.0, 6.0);
+
+        // Act
+        double leftRight = left.dot(right);
+        double rightLeft = right.dot(left);
+
+        // Assert
+        assertEquals(leftRight, rightLeft);
+    }
+
+
+    private Vector3 createVector(double x, double y, double z) {
+        return new Vector3(x, y, z);
+    }
 }
