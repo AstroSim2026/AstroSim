@@ -452,6 +452,53 @@ class Vector3Test {
         assertEquals(3.0, magnitude);
     }
 
+    @Test
+    void shouldNormalizeZeroVector() {
+
+        // Arrange
+        Vector3 vector = Vector3.ZERO;
+
+        // Act
+        Vector3 normalized = vector.normalize();
+
+        // Assert
+        assertEquals(Vector3.ZERO, normalized);
+    }
+
+    @Test
+    void shouldNormalizeUnitVectors() {
+
+        assertEquals(Vector3.UNIT_X, Vector3.UNIT_X.normalize());
+        assertEquals(Vector3.UNIT_Y, Vector3.UNIT_Y.normalize());
+        assertEquals(Vector3.UNIT_Z, Vector3.UNIT_Z.normalize());
+    }
+
+    @Test
+    void shouldNormalizeVector() {
+
+        // Arrange
+        Vector3 vector = createVector(3.0, 4.0, 0.0);
+
+        // Act
+        Vector3 normalized = vector.normalize();
+
+        // Assert
+        assertEquals(createVector(0.6, 0.8, 0.0), normalized);
+    }
+
+    @Test
+    void shouldReturnUnitMagnitudeForNormalizedVector() {
+
+        // Arrange
+        Vector3 vector = createVector(3.0, 4.0, 5.0);
+
+        // Act
+        Vector3 normalized = vector.normalize();
+
+        // Assert
+        assertEquals(1.0, normalized.magnitude(), 1.0E-15);
+    }
+
 
     private Vector3 createVector(double x, double y, double z) {
         return new Vector3(x, y, z);

@@ -191,4 +191,35 @@ public record Vector3(double x,
         return Math.sqrt(magnitudeSquared());
     }
 
+    /**
+     * Returns a unit vector in the same direction as this vector.
+     *
+     * If this vector is the zero vector, the zero vector is returned.
+     *
+     * The returned vector has magnitude 1.0 unless this vector is the zero
+     * vector.
+     *
+     * Typical applications include:
+     * <ul>
+     *   <li>direction calculations,</li>
+     *   <li>physics simulations,</li>
+     *   <li>surface normals,</li>
+     *   <li>vector projections.</li>
+     * </ul>
+     *
+     * See:
+     * https://en.wikipedia.org/wiki/Unit_vector
+     *
+     * @return the normalized vector
+     */
+    public Vector3 normalize() {
+
+        if (equals(ZERO)) {
+            return ZERO;
+        }
+
+        return divide(magnitude());
+    }
+
+
 }
