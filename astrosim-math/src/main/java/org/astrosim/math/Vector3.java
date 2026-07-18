@@ -145,4 +145,28 @@ public record Vector3(double x,
                 x() * other.y() - y() * other.x());
     }
 
+    /**
+     * Returns the square of this vector's magnitude.
+     *
+     * The squared magnitude is equal to the dot product of the vector with
+     * itself. It is frequently used where only relative vector lengths are
+     * required, avoiding the cost of computing a square root.
+     *
+     * Typical applications include:
+     * <ul>
+     *   <li>distance comparisons,</li>
+     *   <li>collision detection,</li>
+     *   <li>gravitational calculations,</li>
+     *   <li>normalisation.</li>
+     * </ul>
+     *
+     * See:
+     * https://en.wikipedia.org/wiki/Euclidean_vector#Length
+     *
+     * @return the squared magnitude of this vector
+     */
+    public double magnitudeSquared() {
+        return dot(this);
+    }
+
 }

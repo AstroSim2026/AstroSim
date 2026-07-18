@@ -369,6 +369,41 @@ class Vector3Test {
         assertEquals(-3.0, result.z());
     }
 
+    @Test
+    void shouldReturnZeroMagnitudeSquaredForZeroVector() {
+
+        // Arrange
+        Vector3 vector = Vector3.ZERO;
+
+        // Act
+        double magnitudeSquared = vector.magnitudeSquared();
+
+        // Assert
+        assertEquals(0.0, magnitudeSquared);
+    }
+
+    @Test
+    void shouldReturnOneMagnitudeSquaredForUnitVectors() {
+
+        // Assert
+        assertEquals(1.0, Vector3.UNIT_X.magnitudeSquared());
+        assertEquals(1.0, Vector3.UNIT_Y.magnitudeSquared());
+        assertEquals(1.0, Vector3.UNIT_Z.magnitudeSquared());
+    }
+
+    @Test
+    void shouldCalculateMagnitudeSquared() {
+
+        // Arrange
+        Vector3 vector = createVector(2.0, 3.0, 6.0);
+
+        // Act
+        double magnitudeSquared = vector.magnitudeSquared();
+
+        // Assert
+        assertEquals(49.0, magnitudeSquared);
+    }
+
 
     private Vector3 createVector(double x, double y, double z) {
         return new Vector3(x, y, z);
