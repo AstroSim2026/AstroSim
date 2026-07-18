@@ -404,6 +404,54 @@ class Vector3Test {
         assertEquals(49.0, magnitudeSquared);
     }
 
+    @Test
+    void shouldReturnZeroMagnitudeForZeroVector() {
+
+        // Arrange
+        Vector3 vector = Vector3.ZERO;
+
+        // Act
+        double magnitude = vector.magnitude();
+
+        // Assert
+        assertEquals(0.0, magnitude);
+    }
+
+    @Test
+    void shouldReturnOneMagnitudeForUnitVectors() {
+
+        // Assert
+        assertEquals(1.0, Vector3.UNIT_X.magnitude());
+        assertEquals(1.0, Vector3.UNIT_Y.magnitude());
+        assertEquals(1.0, Vector3.UNIT_Z.magnitude());
+    }
+
+    @Test
+    void shouldCalculateMagnitude() {
+
+        // Arrange
+        Vector3 vector = createVector(3.0, 4.0, 0.0);
+
+        // Act
+        double magnitude = vector.magnitude();
+
+        // Assert
+        assertEquals(5.0, magnitude);
+    }
+
+    @Test
+    void shouldCalculateMagnitudeInThreeDimensions() {
+
+        // Arrange
+        Vector3 vector = createVector(1.0, 2.0, 2.0);
+
+        // Act
+        double magnitude = vector.magnitude();
+
+        // Assert
+        assertEquals(3.0, magnitude);
+    }
+
 
     private Vector3 createVector(double x, double y, double z) {
         return new Vector3(x, y, z);

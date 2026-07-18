@@ -169,4 +169,26 @@ public record Vector3(double x,
         return dot(this);
     }
 
+    /**
+     * Returns the magnitude (Euclidean length) of this vector.
+     *
+     * The magnitude is the distance from the origin to the point represented
+     * by this vector.
+     *
+     * Typical applications include:
+     * <ul>
+     *   <li>distance calculations,</li>
+     *   <li>vector normalisation,</li>
+     *   <li>velocity and acceleration calculations.</li>
+     * </ul>
+     *
+     * See:
+     * https://en.wikipedia.org/wiki/Euclidean_vector#Length
+     *
+     * @return the magnitude of this vector
+     */
+    public double magnitude() {
+        return Math.sqrt(magnitudeSquared());
+    }
+
 }
