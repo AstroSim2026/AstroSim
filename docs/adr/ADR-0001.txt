@@ -1,0 +1,20 @@
+Title
+-----
+Immutable mathematical value objects
+
+Decision
+--------
+Mathematical value types shall be immutable.
+Java records should be preferred where appropriate.
+
+Rationale
+---------
+- Thread-safe by construction.
+- Simpler reasoning.
+- Better testability.
+- Better value semantics.
+- Reduced accidental mutation.
+
+Consequences
+------------
+Operations return new objects rather than modifying existing ones.
