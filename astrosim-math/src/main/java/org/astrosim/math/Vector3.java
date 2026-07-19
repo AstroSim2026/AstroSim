@@ -276,4 +276,27 @@ public record Vector3(double x,
     }
 
 
+    /**
+     * Returns the Euclidean distance between this vector and the specified
+     * vector.
+     *
+     * <p>This method returns the length of the vector joining this vector to
+     * {@code other}.</p>
+     *
+     * <p>Typical applications include:</p>
+     * <ul>
+     *   <li>collision detection,</li>
+     *   <li>orbital mechanics,</li>
+     *   <li>nearest-neighbour searches.</li>
+     * </ul>
+     *
+     * @param other the vector to measure the distance to
+     *
+     * @return the distance between this vector and {@code other}
+     */
+    public double distance(Vector3 other) {
+        return Math.sqrt(distanceSquared(other));
+    }
+
+
 }
