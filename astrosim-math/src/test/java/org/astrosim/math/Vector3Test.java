@@ -68,10 +68,50 @@ class Vector3Test {
     }
 
     @Test
-    void shouldNegateVector() {
-        Vector3 vector = new Vector3(1.0, -2.0, 3.0);
+    void shouldNegateZeroVector() {
+
+        // Arrange
+        Vector3 vector = Vector3.ZERO;
+
+        // Act
         Vector3 result = vector.negate();
-        assertEquals(new Vector3(-1.0, 2.0, -3.0), result);
+
+        // Assert
+        assertEquals(Vector3.ZERO, result);
+    }
+
+    @Test
+    void shouldNegateUnitVectors() {
+
+        assertEquals(createVector(-1.0, 0.0, 0.0), Vector3.UNIT_X.negate());
+        assertEquals(createVector(0.0, -1.0, 0.0), Vector3.UNIT_Y.negate());
+        assertEquals(createVector(0.0, 0.0, -1.0), Vector3.UNIT_Z.negate());
+    }
+
+    @Test
+    void shouldNegateVector() {
+
+        // Arrange
+        Vector3 vector = createVector(2.0, -3.0, 5.0);
+
+        // Act
+        Vector3 result = vector.negate();
+
+        // Assert
+        assertEquals(createVector(-2.0, 3.0, -5.0), result);
+    }
+
+    @Test
+    void shouldReturnOriginalVectorAfterDoubleNegation() {
+
+        // Arrange
+        Vector3 vector = createVector(2.0, -3.0, 5.0);
+
+        // Act
+        Vector3 result = vector.negate().negate();
+
+        // Assert
+        assertEquals(vector, result);
     }
 
     @Test
@@ -137,9 +177,9 @@ class Vector3Test {
         Vector3 result = vector.multiply(scalar);
 
         // Assert
-        assertEquals(x * scalar, result.x());
-        assertEquals(y * scalar, result.y());
-        assertEquals(z * scalar, result.z());
+        assertEquals(0.0, result.x());
+        assertEquals(0.0, result.y());
+        assertEquals(0.0, result.z());
     }
 
     @Test

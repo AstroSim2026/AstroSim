@@ -33,6 +33,29 @@ public record Vector3(double x,
     public static final Vector3 UNIT_Z =
             new Vector3(0.0, 0.0, 1.0);
 
+
+    /**
+     * Creates an immutable three-dimensional vector.
+     *
+     * <p>The supplied components are stored exactly as provided, with one
+     * exception: both {@code +0.0} and {@code -0.0} are canonicalised to
+     * {@code +0.0}. This ensures that mathematically equivalent zero vectors
+     * compare as equal and produce identical hash codes.</p>
+     *
+     * <p>This class represents mathematical vectors rather than the raw IEEE-754
+     * representation of floating-point values. Since positive and negative zero
+     * are mathematically identical, all zero components are normalised to
+     * {@code +0.0} when the vector is created.</p>
+     */
+    public Vector3 {
+
+        x = (x == 0.0) ? 0.0 : x;
+        y = (y == 0.0) ? 0.0 : y;
+        z = (z == 0.0) ? 0.0 : z;
+    }
+
+
+
     /**
      *
      * Returns the vector sum of this vector and {@code other}. *
@@ -59,14 +82,22 @@ public record Vector3(double x,
     }
 
     /**
-     * Returns the additive inverse of this vector. *
+     * Returns the vector pointing in the opposite direction.
      *
-     * @return {@code -this}
+     * The negated vector has the same magnitude as this vector but points in
+     * the opposite direction.
+     *
+     * Typical applications include:
+     * <ul>
+     *   <li>reversing direction,</li>
+     *   <li>vector subtraction,</li>
+     *   <li>physics calculations involving opposite forces or velocities.</li>
+     * </ul>
+     *
+     * @return the negated vector
      */
     public Vector3 negate() {
-        return new Vector3(-x(),
-                -y(),
-                -z());
+        return new Vector3(-x(), -y(), -z());
     }
 
     /**
