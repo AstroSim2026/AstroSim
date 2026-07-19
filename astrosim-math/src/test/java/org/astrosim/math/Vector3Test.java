@@ -539,6 +539,69 @@ class Vector3Test {
         assertEquals(1.0, normalized.magnitude(), 1.0E-15);
     }
 
+    @Test
+    void shouldReturnZeroDistanceSquaredForSameVector() {
+
+        // Arrange
+        Vector3 vector = createVector(2.0, -3.0, 5.0);
+
+        // Act
+        double distanceSquared = vector.distanceSquared(vector);
+
+        // Assert
+        assertEquals(0.0, distanceSquared);
+    }
+
+    @Test
+    void shouldCalculateDistanceSquaredBetweenUnitVectors() {
+
+        assertEquals(2.0, Vector3.UNIT_X.distanceSquared(Vector3.UNIT_Y));
+        assertEquals(2.0, Vector3.UNIT_Y.distanceSquared(Vector3.UNIT_Z));
+        assertEquals(2.0, Vector3.UNIT_Z.distanceSquared(Vector3.UNIT_X));
+    }
+
+    @Test
+    void shouldCalculateDistanceSquaredBetweenVectors() {
+
+        // Arrange
+        Vector3 first = createVector(1.0, 2.0, 3.0);
+        Vector3 second = createVector(4.0, 6.0, 3.0);
+
+        // Act
+        double distanceSquared = first.distanceSquared(second);
+
+        // Assert
+        assertEquals(25.0, distanceSquared);
+    }
+
+    @Test
+    void shouldBeSymmetric() {
+
+        // Arrange
+        Vector3 first = createVector(1.0, 2.0, 3.0);
+        Vector3 second = createVector(4.0, 6.0, 3.0);
+
+        // Assert
+        assertEquals(
+                first.distanceSquared(second),
+                second.distanceSquared(first));
+    }
+
+    @Test
+    void shouldBeIndependentOfTranslation() {
+
+        // Arrange
+        Vector3 offset = createVector(10.0, 20.0, 30.0);
+
+        Vector3 first = createVector(1.0, 2.0, 3.0);
+        Vector3 second = createVector(4.0, 6.0, 3.0);
+
+        // Assert
+        assertEquals(
+                first.distanceSquared(second),
+                first.add(offset).distanceSquared(second.add(offset)));
+    }
+
 
     private Vector3 createVector(double x, double y, double z) {
         return new Vector3(x, y, z);

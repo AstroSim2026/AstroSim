@@ -252,5 +252,28 @@ public record Vector3(double x,
         return divide(magnitude());
     }
 
+    /**
+     * Returns the squared Euclidean distance between this vector and the
+     * specified vector.
+     *
+     * <p>This method avoids computing a square root and is therefore more
+     * efficient than {@link #distance(Vector3)} when only relative distances
+     * are required.</p>
+     *
+     * <p>Typical applications include:</p>
+     * <ul>
+     *   <li>collision detection,</li>
+     *   <li>nearest-neighbour searches,</li>
+     *   <li>distance comparisons.</li>
+     * </ul>
+     *
+     * @param other the vector to measure the distance to
+     *
+     * @return the squared distance between this vector and {@code other}
+     */
+    public double distanceSquared(Vector3 other) {
+        return subtract(other).magnitudeSquared();
+    }
+
 
 }
