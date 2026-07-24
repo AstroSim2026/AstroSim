@@ -11,6 +11,7 @@
 
     <modules>
         <module>astrosim-math</module>
+        <module>astrosim-core</module>
     </modules>
 
     <properties>
