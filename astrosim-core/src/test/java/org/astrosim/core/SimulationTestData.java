@@ -2,6 +2,8 @@ package org.astrosim.core;
 
 import org.astrosim.math.Vector3;
 
+import java.util.List;
+
 final class SimulationTestData {
 
     private SimulationTestData() {
@@ -31,5 +33,13 @@ final class SimulationTestData {
                         new AngularDistance(
                                 1L,
                                 AngularDistanceUnit.MICROARCSECOND)));
+    }
+
+    static SnapshotDescriptor createDescriptor() {
+        return new SnapshotDescriptor(request());
+    }
+
+    static Snapshot createSnapshot(SnapshotDescriptor descriptor, List<EntitySnapshot> entitySnapshots) {
+        return new Snapshot(descriptor, entitySnapshots);
     }
 }

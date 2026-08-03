@@ -2,6 +2,8 @@ package org.astrosim.core;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -12,7 +14,9 @@ class SimulationResultTest {
         SimulationPlan plan =
                 new SimulationPlan(
                         SimulationTestData.request());
-        Snapshot snapshot = new Snapshot();
+        Snapshot snapshot = SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of(
+                new EntitySnapshot(
+                        EntityId.create())));
         SimulationStatistics statistics =
                 new SimulationStatistics(123L);
 
@@ -29,7 +33,9 @@ class SimulationResultTest {
 
     @Test
     void rejectsNullPlan() {
-        Snapshot snapshot = new Snapshot();
+        Snapshot snapshot = SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of(
+                new EntitySnapshot(
+                        EntityId.create())));
         SimulationStatistics statistics =
                 new SimulationStatistics(123L);
 
@@ -62,7 +68,9 @@ class SimulationResultTest {
         SimulationPlan plan =
                 new SimulationPlan(
                         SimulationTestData.request());
-        Snapshot snapshot = new Snapshot();
+        Snapshot snapshot = SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of(
+                new EntitySnapshot(
+                        EntityId.create())));
 
         assertThrows(
                 NullPointerException.class,

@@ -1,10 +1,33 @@
 package org.astrosim.core;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+
 /**
- * Immutable state produced by executing a simulation plan.
+ * Immutable view of the requested region in one scientific context.
  *
- * <p>Snapshot contents will be added as the Universe execution contract is
- * developed.</p>
+ * @param descriptor context required to interpret this snapshot
+ * @param entitySnapshots calculated entity states in this snapshot
  */
-public record Snapshot() {
+public record Snapshot(
+        SnapshotDescriptor descriptor,
+        List<EntitySnapshot> entitySnapshots) {
+
+    public Snapshot {
+        Objects.requireNonNull(descriptor, "descriptor");
+        Objects.requireNonNull(entitySnapshots, "entitySnapshots");
+
+        entitySnapshots = List.copyOf(entitySnapshots);
+
+        Set<EntityId> entityIds = new HashSet<>();
+
+        for (EntitySnapshot entitySnapshot : entitySnapshots) {
+            if (!entityIds.add(entitySnapshot.entityId())) {
+                throw new IllegalArgumentException(
+                        "An entity may occur only once in a snapshot");
+            }
+        }
+    }
 }

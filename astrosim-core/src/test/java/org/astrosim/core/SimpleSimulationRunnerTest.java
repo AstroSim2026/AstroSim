@@ -2,6 +2,7 @@ package org.astrosim.core;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -15,7 +16,9 @@ class SimpleSimulationRunnerTest {
         SimulationPlan plan =
                 new SimulationPlan(
                         SimulationTestData.request());
-        Snapshot snapshot = new Snapshot();
+        Snapshot snapshot = SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of(
+                new EntitySnapshot(
+                        EntityId.create())));
 
         SimulationExecutionTarget executionTarget =
                 ignoredPlan -> snapshot;
@@ -38,7 +41,9 @@ class SimpleSimulationRunnerTest {
         SimulationPlan plan =
                 new SimulationPlan(
                         SimulationTestData.request());
-        Snapshot snapshot = new Snapshot();
+        Snapshot snapshot = SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of(
+                new EntitySnapshot(
+                        EntityId.create())));
         AtomicInteger executionCount =
                 new AtomicInteger();
 
@@ -73,7 +78,9 @@ class SimpleSimulationRunnerTest {
         SimulationExecutionTarget executionTarget =
                 ignoredPlan -> {
                     executionCount.incrementAndGet();
-                    return new Snapshot();
+                    return SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of(
+                            new EntitySnapshot(
+                                    EntityId.create())));
                 };
 
         SimulationRunner runner =
