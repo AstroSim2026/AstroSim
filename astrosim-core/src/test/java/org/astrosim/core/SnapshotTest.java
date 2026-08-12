@@ -1,5 +1,6 @@
 package org.astrosim.core;
 
+import org.astrosim.math.Vector3;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
@@ -14,14 +15,16 @@ class SnapshotTest {
 
     @Test
     void preservesDescriptorAndEntitySnapshots() {
-        SnapshotDescriptor descriptor = SimulationTestData.createDescriptor();
-        EntitySnapshot first =
-                new EntitySnapshot(EntityId.create());
-        EntitySnapshot second =
-                new EntitySnapshot(EntityId.create());
+        SnapshotDescriptor descriptor = descriptor();
+        EntitySnapshot first = new EntitySnapshot(
+                EntityId.create(), new SpatialPosition(new Vector3(2.0, 3.0, 4.0),
+                new SpatialReferenceFrame("requester_frame")));
+        EntitySnapshot second = new EntitySnapshot(
+                EntityId.create(), new SpatialPosition(new Vector3(3.0, 4.0, 5.0),
+                new SpatialReferenceFrame("requester_frame")));
 
         Snapshot snapshot =
-                SimulationTestData.createSnapshot(descriptor,
+                new Snapshot(descriptor,
                         List.of(first, second));
 
         assertSame(descriptor, snapshot.descriptor());
@@ -32,21 +35,22 @@ class SnapshotTest {
     @Test
     void acceptsEmptyEntitySnapshotCollection() {
         Snapshot snapshot =
-                SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of());
+                new Snapshot(SimulationTestData.createDescriptor(), List.of());
 
         assertTrue(snapshot.entitySnapshots().isEmpty());
     }
 
     @Test
     void defensivelyCopiesEntitySnapshots() {
-        List<EntitySnapshot> source =
+        List<EntitySnapshot> entitySnapshots =
                 new ArrayList<>();
 
         Snapshot snapshot =
-                SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), source);
+                new Snapshot(SimulationTestData.createDescriptor(), entitySnapshots);
 
-        source.add(
-                new EntitySnapshot(EntityId.create()));
+        entitySnapshots.add(new EntitySnapshot(
+                EntityId.create(), new SpatialPosition(new Vector3(2.0, 3.0, 4.0),
+                new SpatialReferenceFrame("requester_frame"))));
 
         assertTrue(snapshot.entitySnapshots().isEmpty());
     }
@@ -54,79 +58,94 @@ class SnapshotTest {
     @Test
     void exposesUnmodifiableEntitySnapshots() {
         Snapshot snapshot =
-                SimulationTestData.createSnapshot(
+                new Snapshot(
                         SimulationTestData.createDescriptor(),
-                        List.of(
-                                new EntitySnapshot(
-                                        EntityId.create())));
+                        List.of(new EntitySnapshot(
+                                EntityId.create(), new SpatialPosition(new Vector3(4.0, 5.0, 6.0),
+                                new SpatialReferenceFrame("requester_frame")))));
 
         assertThrows(
                 UnsupportedOperationException.class,
                 () -> snapshot.entitySnapshots().add(
                         new EntitySnapshot(
-                                EntityId.create())));
+                                EntityId.create(), new SpatialPosition(new Vector3(5.0, 6.0, 7.0),
+                                new SpatialReferenceFrame("requester_frame")))));
     }
 
     @Test
     void acceptsSameEntityInDifferentSnapshots() {
         EntityId entityId = EntityId.create();
+        EntitySnapshot firstState =
+                new EntitySnapshot(entityId, new SpatialPosition(new Vector3(6.0, 7.0, 8.0),
+                        new SpatialReferenceFrame("requester_frame")));
+        EntitySnapshot secondState =
+                new EntitySnapshot(entityId, new SpatialPosition(new Vector3(7.0, 8.0, 9.0),
+                        new SpatialReferenceFrame("requester_frame")));
 
-        Snapshot first =
-                SimulationTestData.createSnapshot(
-                        SimulationTestData.createDescriptor(),
-                        List.of(
-                                new EntitySnapshot(entityId)));
-
-        Snapshot second =
-                SimulationTestData.createSnapshot(
-                        SimulationTestData.createDescriptor(),
-                        List.of(
-                                new EntitySnapshot(entityId)));
-
-        assertEquals(
-                entityId,
-                first.entitySnapshots().get(0).entityId());
+        Snapshot firstSnapshot =
+                new Snapshot(descriptor(), List.of(firstState));
+        Snapshot secondSnapshot =
+                new Snapshot(descriptor(), List.of(secondState));
 
         assertEquals(
                 entityId,
-                second.entitySnapshots().get(0).entityId());
+                firstSnapshot.entitySnapshots()
+                        .get(0)
+                        .entityId());
+        assertEquals(
+                entityId,
+                secondSnapshot.entitySnapshots()
+                        .get(0)
+                        .entityId());
     }
 
     @Test
     void rejectsRepeatedEntityWithinOneSnapshot() {
         EntityId entityId = EntityId.create();
+        EntitySnapshot firstState =
+                new EntitySnapshot(entityId, new SpatialPosition(new Vector3(6.0, 7.0, 8.0),
+                        new SpatialReferenceFrame("requester_frame")));
+        EntitySnapshot secondState =
+                new EntitySnapshot(entityId, new SpatialPosition(new Vector3(7.0, 8.0, 9.0),
+                        new SpatialReferenceFrame("requester_frame")));
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> SimulationTestData.createSnapshot(
-                        SimulationTestData.createDescriptor(),
-                        List.of(
-                                new EntitySnapshot(entityId),
-                                new EntitySnapshot(entityId))));
+                () -> new Snapshot(
+                        descriptor(),
+                        List.of(firstState, secondState)));
     }
 
     @Test
     void rejectsNullDescriptor() {
         assertThrows(
                 NullPointerException.class,
-                () -> SimulationTestData.createSnapshot(null, List.of()));
+                () -> new Snapshot(null, List.of()));
     }
 
     @Test
     void rejectsNullEntitySnapshotCollection() {
         assertThrows(
                 NullPointerException.class,
-                () -> SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), null));
+                () -> new Snapshot(descriptor(), null));
     }
 
     @Test
     void rejectsNullEntitySnapshot() {
-        List<EntitySnapshot> source =
+        List<EntitySnapshot> entitySnapshots =
                 new ArrayList<>();
-        source.add(null);
+        entitySnapshots.add(null);
 
         assertThrows(
                 NullPointerException.class,
-                () -> SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), source));
+                () -> new Snapshot(
+                        descriptor(),
+                        entitySnapshots));
     }
+
+    private SnapshotDescriptor descriptor() {
+        return new SnapshotDescriptor(
+                SimulationTestData.request());
+    }
+
 }

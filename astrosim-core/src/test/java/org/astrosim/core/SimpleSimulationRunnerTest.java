@@ -1,5 +1,6 @@
 package org.astrosim.core;
 
+import org.astrosim.math.Vector3;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -16,9 +17,10 @@ class SimpleSimulationRunnerTest {
         SimulationPlan plan =
                 new SimulationPlan(
                         SimulationTestData.request());
-        Snapshot snapshot = SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of(
+        Snapshot snapshot = new Snapshot(SimulationTestData.createDescriptor(), List.of(
                 new EntitySnapshot(
-                        EntityId.create())));
+                        EntityId.create(), new SpatialPosition(new Vector3(1.0, 2.0, 3.0),
+                        new SpatialReferenceFrame("requester_frame")))));
 
         SimulationExecutionTarget executionTarget =
                 ignoredPlan -> snapshot;
@@ -41,9 +43,10 @@ class SimpleSimulationRunnerTest {
         SimulationPlan plan =
                 new SimulationPlan(
                         SimulationTestData.request());
-        Snapshot snapshot = SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of(
+        Snapshot snapshot = new Snapshot(SimulationTestData.createDescriptor(), List.of(
                 new EntitySnapshot(
-                        EntityId.create())));
+                        EntityId.create(), new SpatialPosition(new Vector3(1.0, 2.0, 3.0),
+                        new SpatialReferenceFrame("requester_frame")))));
         AtomicInteger executionCount =
                 new AtomicInteger();
 
@@ -78,9 +81,10 @@ class SimpleSimulationRunnerTest {
         SimulationExecutionTarget executionTarget =
                 ignoredPlan -> {
                     executionCount.incrementAndGet();
-                    return SimulationTestData.createSnapshot(SimulationTestData.createDescriptor(), List.of(
-                            new EntitySnapshot(
-                                    EntityId.create())));
+                    return new Snapshot(SimulationTestData.createDescriptor(), List.of(
+                            new EntitySnapshot(EntityId.create(),
+                                    new SpatialPosition(new Vector3(1.0, 2.0, 3.0),
+                                            new SpatialReferenceFrame("requester_frame")))));
                 };
 
         SimulationRunner runner =
