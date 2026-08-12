@@ -3,14 +3,17 @@ package org.astrosim.core;
 import java.util.Objects;
 
 /**
- * Identifies a spatial coordinate frame.
+ * Opaque identifier for a spatial coordinate convention.
  *
- * <p>A reference frame is an arbitrary coordinate convention. It does not
- * contain astronomical assumptions and does not know how it relates to
- * other frames. Relationships between frames are calculated elsewhere
- * from available knowledge.</p>
+ * <p>The frame does not contain its own origin, orientation, parent
+ * frame or transformation logic. Relationships between reference
+ * frames are external knowledge maintained by the Universe or other
+ * geometry/knowledge components.</p>
  *
- * @param identifier stable human-readable identifier
+ * <p>When a frame is used by a {@link SimulationRequest}, its origin is
+ * interpreted as the requester or observer for that request.</p>
+ *
+ * @param identifier non-blank frame identifier
  */
 public record SpatialReferenceFrame(String identifier) {
 
