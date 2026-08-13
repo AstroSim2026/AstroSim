@@ -178,4 +178,118 @@ class SimulationTimeDurationTest {
                 NullPointerException.class,
                 () -> new SimulationTimeDuration(1L, null));
     }
+
+    @Test
+    void distanceToSameOffsetIsZero() {
+        SimulationTimeDuration offset =
+                new SimulationTimeDuration(
+                        7L,
+                        SimulationTimeUnit.DAY);
+
+        assertEquals(
+                new SimulationTimeDuration(
+                        0L,
+                        SimulationTimeUnit.DAY),
+                offset.distanceTo(offset));
+    }
+
+    @Test
+    void distanceIsSymmetric() {
+        SimulationTimeDuration earlier =
+                new SimulationTimeDuration(
+                        10L,
+                        SimulationTimeUnit.DAY);
+        SimulationTimeDuration later =
+                new SimulationTimeDuration(
+                        15L,
+                        SimulationTimeUnit.DAY);
+
+        assertEquals(
+                earlier.distanceTo(later),
+                later.distanceTo(earlier));
+    }
+
+    @Test
+    void calculatesDistanceAcrossDifferentUnits() {
+        SimulationTimeDuration oneDay =
+                new SimulationTimeDuration(
+                        1L,
+                        SimulationTimeUnit.DAY);
+        SimulationTimeDuration twentyThreeHours =
+                new SimulationTimeDuration(
+                        23L,
+                        SimulationTimeUnit.HOUR);
+
+        assertEquals(
+                new SimulationTimeDuration(
+                        1L,
+                        SimulationTimeUnit.HOUR),
+                oneDay.distanceTo(
+                        twentyThreeHours));
+    }
+
+    @Test
+    void calculatesDistanceAcrossT0() {
+        SimulationTimeDuration beforeT0 =
+                new SimulationTimeDuration(
+                        -2L,
+                        SimulationTimeUnit.HOUR);
+        SimulationTimeDuration afterT0 =
+                new SimulationTimeDuration(
+                        3L,
+                        SimulationTimeUnit.HOUR);
+
+        assertEquals(
+                new SimulationTimeDuration(
+                        5L,
+                        SimulationTimeUnit.HOUR),
+                beforeT0.distanceTo(afterT0));
+    }
+
+    @Test
+    void equivalentOffsetsHaveZeroDistance() {
+        SimulationTimeDuration oneDay =
+                new SimulationTimeDuration(
+                        1L,
+                        SimulationTimeUnit.DAY);
+        SimulationTimeDuration twentyFourHours =
+                new SimulationTimeDuration(
+                        24L,
+                        SimulationTimeUnit.HOUR);
+
+        assertEquals(
+                new SimulationTimeDuration(
+                        0L,
+                        SimulationTimeUnit.DAY),
+                oneDay.distanceTo(
+                        twentyFourHours));
+    }
+
+    @Test
+    void rejectsNullOffset() {
+        SimulationTimeDuration offset =
+                new SimulationTimeDuration(
+                        1L,
+                        SimulationTimeUnit.DAY);
+
+        assertThrows(
+                NullPointerException.class,
+                () -> offset.distanceTo(null));
+    }
+
+    @Test
+    void throwsWhenDistanceCannotBeRepresented() {
+        SimulationTimeDuration minimum =
+                new SimulationTimeDuration(
+                        Long.MIN_VALUE,
+                        SimulationTimeUnit.NANOSECOND);
+        SimulationTimeDuration zero =
+                new SimulationTimeDuration(
+                        0L,
+                        SimulationTimeUnit.NANOSECOND);
+
+        assertThrows(
+                ArithmeticException.class,
+                () -> minimum.distanceTo(zero));
+    }
 }

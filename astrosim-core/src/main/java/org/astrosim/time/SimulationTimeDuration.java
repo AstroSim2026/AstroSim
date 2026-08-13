@@ -90,6 +90,81 @@ public record SimulationTimeDuration(
     }
 
     /**
+     * Returns the absolute temporal distance between this offset and another.
+     *
+     * <p>Both operands are simplified first, then expressed in the finer of
+     * their remaining units. Checked arithmetic is used throughout.</p>
+     *
+     * @param other other simulation-time offset
+     * @return non-negative exact temporal distance
+     * @throws ArithmeticException if the exact distance cannot be represented
+     */
+    public SimulationTimeDuration distanceTo(
+            SimulationTimeDuration other) {
+
+        Objects.requireNonNull(other, "other");
+
+        SimulationTimeDuration first =
+                simplified();
+        SimulationTimeDuration second =
+                other.simplified();
+
+        SimulationTimeUnit commonUnit =
+                finerUnit(
+                        first.unit(),
+                        second.unit());
+
+        long firstValue =
+                convertExactly(
+                        first,
+                        commonUnit);
+        long secondValue =
+                convertExactly(
+                        second,
+                        commonUnit);
+
+        long distance =
+                firstValue >= secondValue
+                        ? Math.subtractExact(
+                        firstValue,
+                        secondValue)
+                        : Math.subtractExact(
+                        secondValue,
+                        firstValue);
+
+        return new SimulationTimeDuration(
+                distance,
+                commonUnit);
+    }
+
+    private static SimulationTimeUnit finerUnit(
+            SimulationTimeUnit first,
+            SimulationTimeUnit second) {
+
+        return first.nanoseconds()
+                <= second.nanoseconds()
+                ? first
+                : second;
+    }
+
+    private static long convertExactly(
+            SimulationTimeDuration duration,
+            SimulationTimeUnit targetUnit) {
+
+        if (duration.unit() == targetUnit) {
+            return duration.value();
+        }
+
+        long multiplier =
+                duration.unit().nanoseconds()
+                        / targetUnit.nanoseconds();
+
+        return Math.multiplyExact(
+                duration.value(),
+                multiplier);
+    }
+
+    /**
      * Equality is based on physical duration rather than representation.
      */
     @Override
