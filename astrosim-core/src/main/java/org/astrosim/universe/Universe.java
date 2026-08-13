@@ -1,6 +1,7 @@
 package org.astrosim.universe;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 
@@ -9,6 +10,7 @@ import org.astrosim.entity.PhysicalEntity;
 import org.astrosim.simulation.EntitySnapshot;
 import org.astrosim.simulation.SimulationRequest;
 import org.astrosim.simulation.Snapshot;
+import org.astrosim.time.SimulationTimeDuration;
 
 /**
  * Accumulated scientific knowledge about a simulated universe.
@@ -140,5 +142,52 @@ public final class Universe {
         }
 
         return false;
+    }
+
+    /**
+     * Returns eligible snapshots using the Universe's current preferred
+     * ranking policy.
+     *
+     * <p>The initial policy ranks by absolute temporal proximity only.</p>
+     *
+     * @param query snapshot knowledge query
+     * @return immutable ranked snapshots
+     */
+    public List<Snapshot> snapshotsRanked(
+            SnapshotQuery query) {
+
+        return snapshotsRankedByTimeProximity(query);
+    }
+
+    /**
+     * Returns eligible snapshots ordered by absolute temporal proximity to
+     * the query target time.
+     *
+     * <p>Past and future snapshots are treated symmetrically. Equal-distance
+     * snapshots retain their existing order.</p>
+     *
+     * @param query snapshot knowledge query
+     * @return immutable snapshots ordered nearest target time first
+     */
+    public List<Snapshot> snapshotsRankedByTimeProximity(
+            SnapshotQuery query) {
+
+        Objects.requireNonNull(query, "query");
+
+        List<Snapshot> ranked =
+                new ArrayList<>(
+                        snapshotsMatching(query));
+
+        ranked.sort(
+                Comparator.comparing(
+                        snapshot ->
+                                snapshot.descriptor()
+                                        .request()
+                                        .time()
+                                        .distanceTo(
+                                                query.targetTime()),
+                        SimulationTimeDuration::compareTo));
+
+        return List.copyOf(ranked);
     }
 }
