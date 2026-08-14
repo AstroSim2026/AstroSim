@@ -155,8 +155,23 @@ public final class Universe {
      */
     public List<Snapshot> snapshotsRanked(
             SnapshotQuery query) {
+        return snapshotsRanked(query, snapshotsMatching(query));
+    }
 
-        return snapshotsRankedByTimeProximity(query);
+
+    /**
+     * Returns eligible snapshots using the Universe's current preferred
+     * ranking policy.
+     *
+     * <p>The initial policy ranks by absolute temporal proximity only.</p>
+     *
+     * @param query snapshot knowledge query
+     * @param snapshots snapshots matching knowledge query
+     * @return immutable ranked snapshots
+     */
+    public List<Snapshot> snapshotsRanked(SnapshotQuery query, List<Snapshot> snapshots) {
+
+        return snapshotsRankedByTimeProximity(query, snapshots);
     }
 
     /**
@@ -171,12 +186,24 @@ public final class Universe {
      */
     public List<Snapshot> snapshotsRankedByTimeProximity(
             SnapshotQuery query) {
+        return snapshotsRankedByTimeProximity(query, snapshotsMatching(query));
+    }
 
-        Objects.requireNonNull(query, "query");
+    /**
+     * Returns eligible snapshots ordered by absolute temporal proximity to
+     * the query target time.
+     *
+     * <p>Past and future snapshots are treated symmetrically. Equal-distance
+     * snapshots retain their existing order.</p>
+     *
+     * @param query snapshot knowledge query
+     * @param snapshots snapshots matching knowledge query
+     * @return immutable snapshots ordered nearest target time first
+     */
+    public List<Snapshot> snapshotsRankedByTimeProximity(
+            SnapshotQuery query, List<Snapshot> snapshots) {
 
-        List<Snapshot> ranked =
-                new ArrayList<>(
-                        snapshotsMatching(query));
+        List<Snapshot> ranked = new ArrayList<>(snapshots);
 
         ranked.sort(
                 Comparator.comparing(
@@ -189,5 +216,126 @@ public final class Universe {
                         SimulationTimeDuration::compareTo));
 
         return List.copyOf(ranked);
+    }
+
+    /**
+     * Returns eligible snapshots ordered by temporal resolution.
+     *
+     * @param query snapshot knowledge query
+     * @return immutable snapshots ordered the finest temporal resolution first
+     */
+    public List<Snapshot> snapshotsRankedByTemporalResolution(
+            SnapshotQuery query) {
+        return snapshotsRankedByTemporalResolution(query, snapshotsMatching(query));
+    }
+
+    /**
+     * Returns eligible snapshots ordered by temporal resolution.
+     *
+     * @param query snapshot knowledge query
+     * @param snapshots snapshots matching knowledge query
+     * @return immutable snapshots ordered the finest temporal resolution first
+     */
+    public List<Snapshot> snapshotsRankedByTemporalResolution(
+            SnapshotQuery query, List<Snapshot> snapshots) {
+        List<Snapshot> ranked = new ArrayList<>(snapshots);
+
+        ranked.sort(this::compareTemporalResolution);
+
+        return List.copyOf(ranked);
+    }
+
+
+    /**
+     * Returns eligible snapshots ordered by spatial resolution.
+     *
+     * @param query snapshot knowledge query
+     * @return immutable snapshots ordered the finest spatial resolution first
+     */
+    public List<Snapshot> snapshotsRankedBySpatialResolution(
+            SnapshotQuery query) {
+        return snapshotsRankedBySpatialResolution(query, snapshotsMatching(query));
+    }
+
+    /**
+     * Returns eligible snapshots ordered by spatial resolution.
+     *
+     * @param query snapshot knowledge query
+     * @param snapshots snapshots matching knowledge query
+     * @return immutable snapshots ordered the finest spatial resolution first
+     */
+    public List<Snapshot> snapshotsRankedBySpatialResolution(
+            SnapshotQuery query, List<Snapshot> snapshots) {
+        List<Snapshot> ranked = new ArrayList<>(snapshots);
+
+        ranked.sort(this::compareSpatialResolution);
+
+        return List.copyOf(ranked);
+    }
+
+    private int compareTemporalResolution(
+            Snapshot first,
+            Snapshot second) {
+
+        var firstResolution =
+                first.descriptor()
+                        .request()
+                        .temporalResolution();
+
+        var secondResolution =
+                second.descriptor()
+                        .request()
+                        .temporalResolution();
+
+        boolean firstSatisfiesSecond =
+                firstResolution.satisfies(
+                        secondResolution);
+
+        boolean secondSatisfiesFirst =
+                secondResolution.satisfies(
+                        firstResolution);
+
+        if (firstSatisfiesSecond
+                == secondSatisfiesFirst) {
+
+            return 0;
+        }
+
+        return firstSatisfiesSecond
+                ? -1
+                : 1;
+    }
+
+    private int compareSpatialResolution(
+            Snapshot first,
+            Snapshot second) {
+
+        var firstResolution =
+                first.descriptor()
+                        .request()
+                        .spatialResolution();
+
+        var secondResolution =
+                second.descriptor()
+                        .request()
+                        .spatialResolution();
+
+        boolean firstSatisfiesSecond =
+                firstResolution.satisfies(
+                        secondResolution);
+
+        boolean secondSatisfiesFirst =
+                secondResolution.satisfies(
+                        firstResolution);
+
+        if (firstSatisfiesSecond
+                == secondSatisfiesFirst) {
+
+            return 0;
+        }
+
+        return firstSatisfiesSecond
+                ? -1
+                : 1;
     }
 }
